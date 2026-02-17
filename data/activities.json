@@ -1,0 +1,32 @@
+{
+  "activities": [
+    {
+      "name": "External Project 1",
+      "category": "Work"
+    },
+    {
+      "name": "External Project 2",
+      "category": "Work"
+    },
+    {
+      "name": "Internal Project A",
+      "category": "Work"
+    },
+    {
+      "name": "Department JF",
+      "category": "Meeting"
+    },
+    {
+      "name": "Company Meeting",
+      "category": "Meeting"
+    },
+    {
+      "name": "Internal Training",
+      "category": "Training"
+    },
+    {
+      "name": "External Training",
+      "category": "Training"
+    }
+  ]
+}

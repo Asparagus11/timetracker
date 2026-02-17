@@ -1,0 +1,7 @@
+{
+  "username": "YourName",
+  "hours_per_week": 40,
+  "hours_per_day": 8,
+  "warning_hours_max": 10,
+  "warning_hours_min": 5
+}

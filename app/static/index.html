@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app_title">Time Tracking</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='20' width='80' height='70' rx='5' fill='%233498db'/><rect x='10' y='20' width='80' height='20' rx='5' fill='%232c3e50'/><circle cx='30' cy='30' r='3' fill='white'/><circle cx='70' cy='30' r='3' fill='white'/><rect x='20' y='45' width='15' height='15' rx='2' fill='white'/><rect x='42.5' y='45' width='15' height='15' rx='2' fill='white'/><rect x='65' y='45' width='15' height='15' rx='2' fill='white'/><rect x='20' y='65' width='15' height='15' rx='2' fill='white'/><rect x='42.5' y='65' width='15' height='15' rx='2' fill='white'/></svg>">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1 data-i18n="app_title">Time Tracking</h1>
+        <div class="header-info" id="header-info"></div>
+        <div class="language-selector">
+            <button onclick="changeLanguage('en')" class="lang-btn" data-lang="en">EN</button>
+            <button onclick="changeLanguage('de')" class="lang-btn" data-lang="de">DE</button>
+            <button onclick="changeLanguage('fr')" class="lang-btn" data-lang="fr">FR</button>
+            <button onclick="openHelpModal()" class="help-btn" title="Help">?</button>
+        </div>
+        <button class="export-btn" onclick="openExportModal()">📥 <span data-i18n="export">Export</span></button>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="entries" data-i18n="tab_entries">Time Entries</button>
+        <button class="tab-btn" data-tab="all-entries" data-i18n="tab_all_entries">DB View</button>
+        <button class="tab-btn" data-tab="calendar" data-i18n="tab_calendar">Calendar View</button>
+        <button class="tab-btn" data-tab="summary" data-i18n="tab_summary">Summary</button>
+    </div>
+
+    <div id="entries-tab" class="tab-content active">
+        <div class="date-selector">
+            <label data-i18n="recording_date">Recording date:</label>
+            <input type="date" id="selected-date">
+        </div>
+
+        <div id="activity-buttons" class="button-grid"></div>
+
+        <div id="entries-list"></div>
+    </div>
+
+    <div id="all-entries-tab" class="tab-content">
+        <h2 data-i18n="db_view">DB View</h2>
+        <div id="all-entries-list"></div>
+    </div>
+
+    <div id="calendar-tab" class="tab-content">
+        <div class="calendar-controls">
+            <button onclick="changeMonth(-1)" data-i18n="previous_month">◀ Previous Month</button>
+            <h2 id="calendar-month"></h2>
+            <button onclick="changeMonth(1)" data-i18n="next_month">Next Month ▶</button>
+        </div>
+        <div id="calendar-grid"></div>
+    </div>
+
+    <div id="summary-tab" class="tab-content">
+        <div class="summary-controls">
+            <label data-i18n="year">Year:</label>
+            <select id="year-select"></select>
+            <label style="margin-left: 20px;" data-i18n="month">Month:</label>
+            <select id="month-select">
+                <option value="all" data-i18n="all_months">All Months</option>
+            </select>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 data-i18n="total_overview">Total Overview</h3>
+                <div id="total-stats"></div>
+            </div>
+            
+            <div class="stat-card">
+                <h3 data-i18n="by_category">By Category</h3>
+                <div id="category-stats"></div>
+            </div>
+            
+            <div class="stat-card">
+                <h3 data-i18n="by_month">By Month</h3>
+                <div id="monthly-stats"></div>
+            </div>
+            
+            <div class="stat-card">
+                <h3 data-i18n="target_comparison">Target/Actual Comparison</h3>
+                <div id="target-stats"></div>
+            </div>
+        </div>
+        
+        <div class="stat-card" style="margin-top: 20px;">
+            <h3 data-i18n="hours_per_activity">Hours per Activity</h3>
+            <div id="activity-stats"></div>
+        </div>
+    </div>
+
+    <!-- Modal for time entry -->
+    <div id="entry-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
